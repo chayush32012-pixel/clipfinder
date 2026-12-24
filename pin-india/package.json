@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "concurrently -k -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client",
+    "build:file": "node standalone/build.js",
     "start": "npm start -w server",
     "test": "npm test -w server"
   },

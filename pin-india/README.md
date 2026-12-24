@@ -45,6 +45,14 @@ docker run -p 3001:3001 pin-india
 
 If you host the website separately, send every `/r/*` path to `index.html`.
 
+## Single-file version
+
+`npm run build:file` writes `standalone/dist/index.html`: solo and multiplayer in one page that any static host (such as Netlify Drop) can serve. The host's browser runs the game server code from `server/src`, and encrypted messages travel through public MQTT relays.
+
+- If the host leaves or crashes, another player's browser takes over the room.
+- The places are inside the file, so a determined player can find the answers. Use the Node server when that matters.
+- The public relays are free services with no guarantee. To use your own, set `window.PIN_INDIA_RELAYS` before the game's script.
+
 ## How it works
 
 - The server owns the clock, the pins and the scores. Browsers only display what it sends.

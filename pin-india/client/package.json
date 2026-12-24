@@ -19,6 +19,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.4.0",
+    "mqtt": "^5.18.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.6"
   }
