@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Baloo 2 Variable', system-ui, sans-serif;
+  --font-body: 'Hind', system-ui, sans-serif;
+  --color-navy: #0b1230;
+  --color-panel: #151e47;
+  --color-raised: #202b5e;
+  --color-line: #35427c;
+  --color-ink: #f1f3ff;
+  --color-muted: #aeb8e0;
+  --color-saffron: #ff9933;
+  --color-saffron-deep: #c96a0c;
+  --color-teal: #2fd3bd;
+  --color-teal-deep: #15897b;
+  --color-alarm: #ff5d73;
+
+  --animate-pop: pop 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-rise: rise 0.4s ease-out both;
+  --animate-alarm: alarm 1s ease-in-out infinite;
+  --animate-grow: grow 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+  }
+  @keyframes alarm {
+    50% { transform: scale(1.12); }
+  }
+  @keyframes grow {
+    from { transform: scaleY(0); }
+  }
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--color-navy);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+/* ---- map ---- */
+.leaflet-container {
+  background: var(--color-navy);
+  font-family: var(--font-body);
+  cursor: crosshair;
+  touch-action: none;
+}
+.leaflet-container:focus-visible { outline-offset: -3px; }
+.is-locked .leaflet-container { cursor: grab; }
+.leaflet-container .leaflet-control-attribution {
+  background: rgb(11 18 48 / 0.7);
+  color: var(--color-muted);
+  font-size: 10px;
+}
+.leaflet-container .leaflet-control-attribution a { color: inherit; }
+
+.leaflet-container .leaflet-bar { border: 0; box-shadow: none; }
+.leaflet-container .leaflet-bar a {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  background: var(--color-raised);
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+.leaflet-container .leaflet-bar a.leaflet-disabled { color: var(--color-line); }
+
+/* Shown only when the map is used from the keyboard: Enter drops the pin here. */
+.map-crosshair { display: none; }
+:not(.is-locked) > .leaflet-container:focus-visible + .map-crosshair { display: block; }
+
+.pin { pointer-events: auto; }
+.pin svg { display: block; width: 36px; height: 46px; overflow: visible; }
+.pin-body {
+  transform-origin: 18px 45px;
+  animation: pin-drop 0.5s cubic-bezier(0.3, 0, 0.5, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+.pin-shadow {
+  transform-origin: 18px 45px;
+  animation: pin-shadow 0.5s ease-in both;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes pin-drop {
+  0% { transform: translateY(-160px); opacity: 0; }
+  55% { transform: translateY(0) scale(1.12, 0.82); opacity: 1; }
+  75% { transform: translateY(-9px) scale(0.96, 1.05); }
+  100% { transform: none; }
+}
+@keyframes pin-shadow {
+  from { transform: scale(0.2); opacity: 0; }
+}
+
+.target { display: grid; place-items: center; }
+.target::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-saffron);
+  animation: target-ring 1.6s ease-out infinite;
+}
+.target svg { position: relative; width: 34px; height: 34px; animation: var(--animate-pop); }
+@keyframes target-ring {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(2.4); opacity: 0; }
+}
+
+.guess-line { animation: line-in 0.7s 0.4s ease-out both; }
+@keyframes line-in {
+  from { opacity: 0; stroke-dashoffset: 120; }
+}
+
+.leaflet-tooltip.map-label {
+  background: var(--color-navy);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  color: var(--color-ink);
+  padding: 1px 7px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: none;
+}
+.leaflet-tooltip.map-label::before { display: none; }
+.leaflet-tooltip.map-label.is-target {
+  background: var(--color-saffron);
+  border-color: var(--color-saffron);
+  color: var(--color-navy);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* ---- confetti ---- */
+.confetti span {
+  position: absolute;
+  top: -20px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti-fall linear both;
+}
+@keyframes confetti-fall {
+  to { transform: translateY(105vh) rotate(900deg); opacity: 0.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .confetti { display: none; }
+}
