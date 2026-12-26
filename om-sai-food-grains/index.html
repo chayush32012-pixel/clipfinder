@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Om Sai Food Grains</title>
+<meta name="claude:search" content="Online ordering website for Om Sai Food Grains, a grain store in Secunderabad. Browse rice, pulses, grains and oils with Telugu names, add packs to a cart and send the order on WhatsApp. Cream and deep green shop page with grain photos.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rice, pulses, grains and cooking oils from Om Sai Food Grains, Secunderabad. Retail and wholesale since 1983. Order on WhatsApp.">
+<meta name="theme-color" content="#FAF5E9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F4A36'/%3E%3Cpath d='M16 27V9M16 13c-5 0-6-4-6-6 4 0 6 2 6 6Zm0 0c5 0 6-4 6-6-4 0-6 2-6 6Zm0 8c-5 0-6-4-6-6 4 0 6 2 6 6Zm0 0c5 0 6-4 6-6-4 0-6 2-6 6Z' fill='none' stroke='%23FAF5E9' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to products</a>
+
+<svg hidden>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.6 4.4-2.2 1.7a13 13 0 0 0 5.5 5.5l1.7-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.600 20 4 13.400 3.500 5.600A1.500 1.500 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.500l2.300 11h10.400L20.500 7.500H6.300"/><circle cx="9" cy="19" r="1.500"/><circle cx="17" cy="19" r="1.500"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home">Om Sai <span>Food Grains</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <form class="search" role="search" id="searchForm">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Search rice, kandi pappu…" aria-label="Search products in English or Telugu" autocomplete="off" enterkeyhint="search">
+    </form>
+    <a class="call" data-tel><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+    <button class="cartbtn" type="button" data-act="open" aria-label="Open cart, empty">
+      <svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg><b id="count" hidden></b>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="say">
+      <svg class="stalk" viewBox="0 0 200 420" aria-hidden="true"></svg>
+      <p class="since">Serving since 1983</p>
+      <h1>Quality grains for every kitchen</h1>
+      <p class="lead">Rice, pulses, grains and oils from our Secunderabad store. Choose your packs and send the order on WhatsApp.</p>
+      <a class="btn" href="#shop">Shop Now</a>
+    </div>
+    <img src="images/hero.jpg" alt="" width="1400" height="1050" fetchpriority="high">
+  </section>
+
+  <section class="wrap shop" id="shop" aria-labelledby="shopH">
+    <h2 id="shopH">Shop</h2>
+    <p class="sample" id="sample" hidden>Prices shown are samples. The store will confirm the current price.</p>
+    <div class="tools">
+      <div class="tabs" id="tabs" role="group" aria-label="Product category"></div>
+      <label class="sort">Sort by
+        <select id="sort">
+          <option value="">Our order</option>
+          <option value="up">Price per kg or litre: low to high</option>
+          <option value="down">Price per kg or litre: high to low</option>
+        </select>
+      </label>
+    </div>
+    <p class="found" id="found" role="status"></p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section class="whole" id="wholesale">
+    <svg class="stalk" viewBox="0 0 200 420" aria-hidden="true"></svg>
+    <div class="wrap">
+      <h2>Buying in bulk?</h2>
+      <p>We supply wholesale quantities as well as household packs. Tell us what you need and how much, and we will reply with availability and a price.</p>
+      <a class="btn light" id="bulk" target="_blank" rel="noopener">Send a bulk enquiry on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="wrap about" id="about">
+    <img src="images/about.jpg" alt="" width="900" height="675" loading="lazy">
+    <div>
+      <h2>A Secunderabad grain store since 1983</h2>
+      <p>Om Sai Food Grains has been selling rice, pulses, grains and oils in Secunderabad since 1983, to families filling the kitchen shelf and to buyers who need sacks at a time.</p>
+      <p>You can now order from your phone. Pick your packs here, send us the list on WhatsApp, and we will confirm everything with you directly.</p>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div>
+      <h2>Contact</h2>
+      <h3>Address</h3>
+      <address id="address"></address>
+      <h3>Phone</h3>
+      <p id="phones"></p>
+      <a class="btn" id="directions" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+    <div class="map">
+      <p>The map could not load here. Use Get Directions to open it in Google Maps.</p>
+      <iframe id="map" title="Map showing the store location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand">Om Sai <span>Food Grains</span></p>
+    <p>Retail and wholesale since 1983. Secunderabad, India.</p>
+    <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href="#about">About</a><a href="#contact">Contact</a><a href="credits.html">Photo credits</a></nav>
+  </div>
+</footer>
+
+<button class="viewcart" id="viewcart" type="button" data-act="open" hidden></button>
+
+<dialog id="drawer" aria-labelledby="drawerH">
+  <div class="dhead">
+    <button type="button" class="icon" id="back" data-act="back" aria-label="Back to cart" hidden><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg></button>
+    <h2 id="drawerH" tabindex="-1">Your cart</h2>
+    <button type="button" class="icon" data-act="close" aria-label="Close cart"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+
+  <div class="dbody" id="cartView"><ul id="lines"></ul></div>
+
+  <form class="dbody" id="checkoutView" novalidate hidden>
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="f"><label for="name">Full name</label><input id="name" autocomplete="name" maxlength="80" aria-describedby="name-e" required><p class="err" id="name-e"></p></div>
+      <div class="f"><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18" placeholder="10-digit number" aria-describedby="phone-e" required><p class="err" id="phone-e"></p></div>
+      <div class="f"><label for="street">House/flat and street</label><input id="street" autocomplete="address-line1" maxlength="160" aria-describedby="street-e" required><p class="err" id="street-e"></p></div>
+      <div class="two">
+        <div class="f"><label for="area">Area</label><input id="area" autocomplete="address-line2" maxlength="80" aria-describedby="area-e" required><p class="err" id="area-e"></p></div>
+        <div class="f"><label for="pin">PIN code</label><input id="pin" inputmode="numeric" autocomplete="postal-code" maxlength="7" aria-describedby="pin-e" required><p class="err" id="pin-e"></p></div>
+      </div>
+      <div class="f"><label for="landmark">Landmark <i>(optional)</i></label><input id="landmark" maxlength="100"></div>
+      <div class="f"><label for="note">Delivery note <i>(optional)</i></label><textarea id="note" rows="2" maxlength="300"></textarea></div>
+    </fieldset>
+    <section class="summary" aria-labelledby="sumH"><h3 id="sumH">Order summary</h3><ul id="summary"></ul></section>
+  </form>
+
+  <div class="dfoot" id="foot">
+    <p class="total"><span>Estimated total</span><b id="total"></b></p>
+    <p class="small" id="excluded" hidden></p>
+    <button class="btn" type="button" id="toCheckout" data-act="checkout">Continue to checkout</button>
+    <div id="sendBox" hidden>
+      <p class="small">The store will confirm availability, delivery and final price on WhatsApp</p>
+      <a class="btn" id="send" href="#" target="_blank" rel="noopener">Send Order on WhatsApp</a>
+      <div id="sent" role="status" hidden><p>Your order is ready in WhatsApp. Press send there to place it.</p><button type="button" class="textbtn" data-act="clear">I have sent it, clear my cart</button></div>
+    </div>
+  </div>
+</dialog>
+
+<p id="live" class="vh" role="status"></p>
+<noscript><p class="wrap">Please turn on JavaScript to see products, or call +91 99599 99964 to order.</p></noscript>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
